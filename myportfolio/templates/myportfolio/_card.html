@@ -1,0 +1,53 @@
+<article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/70 transition hover:border-orange-500/50">
+
+  <!-- Photo area -->
+  <a href="{% url 'project_detail' project.pk %}" class="block aspect-video overflow-hidden bg-zinc-950">
+    {% if project.image %}
+      <img src="{{ project.image.url }}" alt="{{ project.title }}"
+           class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
+    {% else %}
+      <div class="flex h-full w-full items-center justify-center text-sm text-zinc-600">
+        No preview yet
+      </div>
+    {% endif %}
+  </a>
+
+  <div class="flex flex-1 flex-col p-5">
+
+    <!-- Name -->
+    <h3 class="text-lg font-semibold text-white">
+      <a href="{% url 'project_detail' project.pk %}" class="hover:text-orange-500">{{ project.title }}</a>
+    </h3>
+
+    <!-- Description -->
+    <p class="mt-2 text-sm text-zinc-400">{{ project.summary }}</p>
+
+    <!-- Tech tags -->
+    {% if project.tech_stack %}
+      <p class="mt-4 flex flex-wrap gap-2">
+        {% for tech in project.tech_list %}
+          <span class="rounded-full border border-orange-500/40 px-3 py-1 text-xs font-medium text-orange-400">{{ tech }}</span>
+        {% endfor %}
+      </p>
+    {% endif %}
+
+    <!-- Links -->
+    <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
+      {% if project.repo_url %}
+        <a href="{{ project.repo_url }}" target="_blank" rel="noopener"
+           class="rounded-lg border border-orange-500 px-4 py-2 text-sm font-semibold text-orange-500 hover:bg-orange-500 hover:text-zinc-950">
+          GitHub &nearr;
+        </a>
+      {% endif %}
+      {% if project.live_url %}
+        <a href="{{ project.live_url }}" target="_blank" rel="noopener"
+           class="rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-orange-400">
+          Live demo
+        </a>
+      {% endif %}
+      <a href="{% url 'project_detail' project.pk %}"
+         class="px-1 py-2 text-sm font-medium text-zinc-400 hover:text-white">Details &rarr;</a>
+    </div>
+
+  </div>
+</article>

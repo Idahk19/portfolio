@@ -1,0 +1,206 @@
+{% extends "myportfolio/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="grid items-center gap-10 pb-16 pt-16 md:pt-24 lg:grid-cols-2">
+  <div>
+    <p class="text-sm font-semibold uppercase tracking-widest text-orange-500">Hi There!</p>
+    <h1 class="mt-3 text-4xl font-bold leading-tight text-white sm:text-5xl">
+      I'm Idah Karwitha, <span class="text-orange-500">Software Developer</span>
+    </h1>
+    <p class="mt-5 max-w-md text-zinc-400">
+      I build practical web applications with Python, Django and React.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="{% url 'contact' %}"
+         class="rounded-lg bg-orange-500 px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-orange-400">Hire Me</a>
+      <a href="{% static 'Idah_Karwitha_CV.pdf' %}" download
+         class="rounded-lg border border-orange-500 px-6 py-3 text-sm font-semibold text-orange-500 hover:bg-orange-500 hover:text-zinc-950">Download CV</a>
+    </div>
+
+    <div class="mt-8 flex gap-5 text-sm font-medium text-zinc-500">
+      <a href="https://github.com/your-username" class="hover:text-orange-500">GitHub</a>
+      <a href="mailto:idahkarwitha9@gmail.com" class="hover:text-orange-500">Email</a>
+    </div>
+  </div>
+
+  <div class="hidden aspect-[4/3] items-center justify-center rounded-3xl border border-white/10 bg-zinc-900/70 text-sm text-zinc-600 lg:flex">
+    Your illustration or photo here
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="scroll-mt-28 py-10">
+  <div class="rounded-3xl border border-white/10 bg-zinc-900/70 p-8">
+    <h2 class="text-2xl font-bold text-white">About <span class="text-orange-500">me</span></h2>
+    <p class="mt-4 max-w-3xl text-zinc-400">
+      I'm a software developer with a solid base in Python, JavaScript and REST APIs, and
+      hands-on experience with PostgreSQL, SQLite and MongoDB. I enjoy building practical
+      web applications, from Django REST Framework backends to React front ends, and I care
+      about writing clean, maintainable code.
+    </p>
+    <p class="mt-4 max-w-3xl text-zinc-400">
+      I'm strong at problem-solving and debugging, I keep learning new technologies, and I'm
+      especially interested in building AI-powered applications.
+    </p>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="scroll-mt-28 py-10">
+  <h2 class="text-2xl font-bold text-white">Experience</h2>
+
+  <div class="mt-8 space-y-10 border-l-2 border-orange-500/30 pl-6">
+
+    <article class="relative">
+      <span class="absolute -left-[33px] top-1.5 h-4 w-4 rounded-full border-4 border-black bg-orange-500"></span>
+      <h3 class="text-lg font-semibold text-white">
+        CareFlow <span class="font-normal text-zinc-500">&middot; Patient Queue Management System</span>
+      </h3>
+      <p class="text-sm font-medium text-orange-500">7 &ndash; 30 September 2026</p>
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-zinc-400">
+        <li>Built a live queue system with React and Django REST Framework so patients and staff see appointment and queue status in one place, replacing paper lists.</li>
+        <li>Designed REST API endpoints and database models for appointments, queue status, doctors, services and patients, without duplicating records.</li>
+        <li>Integrated the queue with the appointment module, adding states such as booked, checked-in, completed and cancelled.</li>
+      </ul>
+      <p class="mt-4 flex flex-wrap gap-2">
+        <span class="rounded-full border border-orange-500/40 px-3 py-1 text-xs font-medium text-orange-400">React</span>
+        <span class="rounded-full border border-orange-500/40 px-3 py-1 text-xs font-medium text-orange-400">Django REST Framework</span>
+        <span class="rounded-full border border-orange-500/40 px-3 py-1 text-xs font-medium text-orange-400">Python</span>
+        <span class="rounded-full border border-orange-500/40 px-3 py-1 text-xs font-medium text-orange-400">JavaScript</span>
+        <span class="rounded-full border border-orange-500/40 px-3 py-1 text-xs font-medium text-orange-400">PostgreSQL</span>
+      </p>
+    </article>
+
+    <article class="relative">
+      <span class="absolute -left-[33px] top-1.5 h-4 w-4 rounded-full border-4 border-black bg-orange-500"></span>
+      <h3 class="text-lg font-semibold text-white">
+        Gigly <span class="font-normal text-zinc-500">&middot; Freelancer Productivity &amp; Project Management Platform</span>
+      </h3>
+      <p class="text-sm font-medium text-orange-500">10 &ndash; 20 July 2026</p>
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-zinc-400">
+        <li>Built a centralized workspace with React and Firebase to manage projects, tasks, clients, deadlines and invoices in one place.</li>
+        <li>Developed project and task features with status tracking, task priorities, and To Do, In Progress and Completed workflows.</li>
+        <li>Added a dashboard with search and filtering to surface active projects, upcoming deadlines, recent activity and completion statistics.</li>
+      </ul>
+      <p class="mt-4 flex flex-wrap gap-2">
+        <span class="rounded-full border border-orange-500/40 px-3 py-1 text-xs font-medium text-orange-400">React</span>
+        <span class="rounded-full border border-orange-500/40 px-3 py-1 text-xs font-medium text-orange-400">JavaScript (ES6+)</span>
+        <span class="rounded-full border border-orange-500/40 px-3 py-1 text-xs font-medium text-orange-400">Vite</span>
+        <span class="rounded-full border border-orange-500/40 px-3 py-1 text-xs font-medium text-orange-400">Firebase</span>
+        <span class="rounded-full border border-orange-500/40 px-3 py-1 text-xs font-medium text-orange-400">Tailwind CSS</span>
+        <span class="rounded-full border border-orange-500/40 px-3 py-1 text-xs font-medium text-orange-400">Git</span>
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education" class="scroll-mt-28 py-10">
+  <h2 class="text-2xl font-bold text-white">Education</h2>
+  <div class="mt-6 grid gap-6 sm:grid-cols-2">
+
+    <article class="rounded-2xl border border-white/10 bg-zinc-900/70 p-6">
+      <h3 class="font-semibold text-white">BSc Business Information Technology</h3>
+      <p class="text-sm text-zinc-500">Mount Kenya University</p>
+      <p class="mt-1 text-sm font-medium text-orange-500">Sept 2021 &ndash; Dec 2024</p>
+      <p class="mt-3 text-sm text-zinc-400">
+        Web design, database management, information systems, data structures and web technologies.
+      </p>
+    </article>
+
+    <article class="rounded-2xl border border-white/10 bg-zinc-900/70 p-6">
+      <h3 class="font-semibold text-white">Software Engineering Program</h3>
+      <p class="text-sm text-zinc-500">Zindua School</p>
+      <p class="mt-1 text-sm font-medium text-orange-500">May &ndash; Oct 2026</p>
+      <p class="mt-3 text-sm text-zinc-400">
+        Python, JavaScript, Django, React, REST APIs, Git and GitHub, databases, and
+        full-stack engineering projects.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="scroll-mt-28 py-10">
+  <h2 class="text-2xl font-bold text-white">Skills</h2>
+  <div class="mt-6 grid gap-8 rounded-3xl border border-white/10 bg-zinc-900/70 p-8 sm:grid-cols-2">
+
+    <div>
+      <h3 class="text-sm font-semibold uppercase tracking-wide text-zinc-500">Languages</h3>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">Python</li>
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">JavaScript</li>
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">SQL</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-semibold uppercase tracking-wide text-zinc-500">Frameworks</h3>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">Django</li>
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">Django REST Framework</li>
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">React</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-semibold uppercase tracking-wide text-zinc-500">Databases</h3>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">PostgreSQL</li>
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">SQLite</li>
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">MongoDB</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-semibold uppercase tracking-wide text-zinc-500">Tools &amp; APIs</h3>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">Git</li>
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">GitHub</li>
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">VS Code</li>
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">REST APIs</li>
+        <li class="rounded-full border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-400">API Integration</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- Featured projects (from the database) -->
+<section id="projects" class="scroll-mt-28 py-10">
+  <h2 class="text-2xl font-bold text-white">Featured projects</h2>
+  <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {% for project in projects %}
+      {% include "myportfolio/_card.html" %}
+    {% empty %}
+      <p class="text-zinc-500">No featured projects yet. Add some in the admin.</p>
+    {% endfor %}
+  </div>
+  <p class="mt-8">
+    <a href="{% url 'projects' %}" class="font-semibold text-orange-500 hover:underline">See all projects &rarr;</a>
+  </p>
+</section>
+
+<!-- Call to action -->
+<section class="py-10">
+  <div class="rounded-3xl border border-white/10 bg-zinc-900/70 p-10 text-center">
+    <h2 class="text-2xl font-bold text-white sm:text-3xl">
+      Get in touch, <span class="text-orange-500">Let's build together</span>
+    </h2>
+    <p class="mx-auto mt-3 max-w-lg text-zinc-400">
+      I'm open to opportunities and collaborations. Feel free to reach out.
+    </p>
+    <a href="{% url 'contact' %}"
+       class="mt-6 inline-block rounded-lg bg-orange-500 px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-orange-400">
+      Send me a message
+    </a>
+  </div>
+</section>
+
+{% endblock %}

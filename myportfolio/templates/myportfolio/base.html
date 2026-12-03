@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Idah Karwitha, Software Developer. Python, Django, React and REST APIs.">
+  <title>{% block title %}Idah Karwitha | Software Developer{% endblock %}</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="relative bg-black text-zinc-300 antialiased">
+
+  <!-- Soft background glows -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="absolute left-[22%] top-24 h-40 w-40 rounded-full bg-indigo-600/20 blur-3xl"></div>
+    <div class="absolute left-[60%] top-16 h-40 w-40 rounded-full bg-emerald-600/20 blur-3xl"></div>
+    <div class="absolute left-[8%] top-56 h-36 w-36 rounded-full bg-rose-600/20 blur-3xl"></div>
+    <div class="absolute right-[8%] top-60 h-36 w-36 rounded-full bg-blue-600/20 blur-3xl"></div>
+  </div>
+
+  {% url 'home' as home_url %}
+  {% url 'projects' as projects_url %}
+  {% url 'contact' as contact_url %}
+
+  <header class="sticky top-0 z-20 px-4 pt-4">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-y-3 rounded-2xl border border-white/10 bg-zinc-900/70 px-5 py-3 backdrop-blur">
+
+      <a href="{{ home_url }}" class="flex items-center gap-2 text-lg font-bold text-white">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-orange-500 text-sm text-orange-500">IK</span>
+        Idah
+      </a>
+
+      <nav class="order-last flex w-full justify-center gap-6 text-sm font-medium md:order-none md:w-auto md:gap-8">
+        <a href="{{ home_url }}"
+           class="{% if request.path == home_url %}border-b border-orange-500 pb-1 text-orange-500{% else %}text-zinc-400 hover:text-white{% endif %}">Home</a>
+        <a href="{{ home_url }}#about" class="text-zinc-400 hover:text-white">About</a>
+        <a href="{{ home_url }}#experience" class="text-zinc-400 hover:text-white">Experience</a>
+        <a href="{{ projects_url }}"
+           class="{% if projects_url in request.path %}border-b border-orange-500 pb-1 text-orange-500{% else %}text-zinc-400 hover:text-white{% endif %}">Projects</a>
+        <a href="{{ contact_url }}"
+           class="{% if request.path == contact_url %}border-b border-orange-500 pb-1 text-orange-500{% else %}text-zinc-400 hover:text-white{% endif %}">Contact</a>
+      </nav>
+
+      <a href="{{ contact_url }}"
+         class="rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-orange-400">Hire Me</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="mt-24 border-t border-white/10 py-8 text-center text-sm text-zinc-500">
+    &copy; {% now "Y" %} Idah Karwitha &middot; 
+  </footer>
+
+</body>
+</html>
